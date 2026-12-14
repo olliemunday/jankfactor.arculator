@@ -77,13 +77,23 @@ void keyboard_send_double(uint8_t val1, uint8_t val2)
 	timer_set_delay_u64(&keyboard_rx_timer, 1000 * TIMER_USEC);
 }
 
+#ifdef __EMSCRIPTEN__
+/*A timer callback (timer.h): WebAssembly calls through a function pointer only with the exact signature.*/
+void key_do_rx_callback(void *p)
+#else
 void key_do_rx_callback()
+#endif
 {
 	LOG_KB_MOUSE("RX interrupt\n");
 	ioc_irqb(IOC_IRQB_KEYBOARD_RX);
 }
 
+#ifdef __EMSCRIPTEN__
+/*A timer callback (timer.h): WebAssembly calls through a function pointer only with the exact signature.*/
+void key_do_tx_callback(void *p)
+#else
 void key_do_tx_callback()
+#endif
 {
 	LOG_KB_MOUSE("TX interrupt\n");
 	ioc_irqb(IOC_IRQB_KEYBOARD_TX);

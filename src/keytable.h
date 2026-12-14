@@ -31,7 +31,13 @@ int keys[][3]=
 	{KEY_PLUS_PAD,4,11},{KEY_LSHIFT,4,12},  {KEY_RSHIFT,5,8}, {KEY_LCONTROL,3,11},
 	{KEY_RCONTROL,6,1}, {KEY_CAPSLOCK,5,13},{KEY_SCRLOCK,0,14},{KEY_NUMLOCK,2,2},
 	{KEY_ALT,5,14},{KEY_ALTGR,6,0},{KEY_BACKSLASH2,3,3},{KEY_DEL_PAD,6,6},{KEY_ENTER_PAD,6,7},
-	{KEY_PAUSE,0,15},{-1,-1,-1}
+	{KEY_PAUSE,0,15},
+#ifdef __EMSCRIPTEN__
+	/*The web build (3D model's keys and 3d-web): the keys a PC has no place for. Keypad - goes on the
+	  Archimedes keypad - (not #, which gets its own code), Print, and the pound key. Later entries win.*/
+	{KEY_MINUS_PAD,3,10},{SDL_SCANCODE_KP_HASH,2,5},{KEY_PRTSCR,0,13},{SDL_SCANCODE_CURRENCYUNIT,1,13},
+#endif
+	{-1,-1,-1}
 };
 
 int keys_a500[][3]=
